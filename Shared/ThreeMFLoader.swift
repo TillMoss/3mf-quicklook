@@ -137,14 +137,17 @@ enum ThreeMFLoader {
         // lo stesso oggetto a cascata non può gonfiare la geometria senza controllo.
         let maxVertices = maxTriangles * 2
         let maxInstances = 200_000
-        var instances = 0
+        var visited = 0
+        var processedTriangles = 0
         var overBudget = false
         var active = Set<ObjectIdentifier>()
 
         func emit(_ obj: RawObject, _ t: simd_float4x4, _ baseColor: UInt32) {
             let vcount = obj.vertices.count / 3
             guard vcount > 0, obj.indices.count >= 3, !overBudget else { return }
-            guard flat.triangleCount + obj.indices.count / 3 <= maxTriangles,
+            // Si conta il lavoro svolto, non solo i triangoli validi finiti nel modello.
+            processedTriangles += obj.indices.count / 3
+            guard processedTriangles <= maxTriangles,
                   flat.positions.count / 3 + vcount <= maxVertices else {
                 overBudget = true
                 return
@@ -196,16 +199,19 @@ enum ThreeMFLoader {
 
         func instantiate(_ file: ModelFile, _ id: Int, _ t: simd_float4x4, _ inherited: UInt32,
                          _ bambuObject: Int?, _ depth: Int) {
+            // Ogni riferimento visitato consuma budget, anche se poi non produce geometria.
+            visited += 1
+            guard visited <= maxInstances else { overBudget = true; return }
             guard depth < 16, !overBudget, let obj = file.objects[id] else { return }
             let key = ObjectIdentifier(obj)
             guard !active.contains(key) else { return } // riferimento circolare
-            instances += 1
-            guard instances <= maxInstances else { overBudget = true; return }
             active.insert(key)
             defer { active.remove(key) }
             let color = obj.color != 0 ? obj.color : inherited
             emit(obj, t, color)
             for comp in obj.components {
+                visited += 1
+                if visited > maxInstances { overBudget = true }
                 if overBudget { return }
                 var target = file
                 if let p = comp.path {
