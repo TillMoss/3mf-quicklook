@@ -16,7 +16,7 @@ Previews for `.3mf` files in the macOS Finder: real thumbnails instead of the ge
 3. Open the app once from the Applications folder: this registers the extensions. You can then close it.
 4. If previews do not appear, enable the two extensions in *System Settings → General → Login Items & Extensions → Quick Look*.
 
-The app is signed but not notarized by Apple, so macOS may block it the first time. If that happens, go to *System Settings → Privacy & Security* and choose *Open Anyway*.
+The app is signed and notarized by Apple.
 
 Requires macOS 13 or later.
 
