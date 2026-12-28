@@ -129,6 +129,6 @@ enum SceneBuilder {
         let tf = NumberFormatter()
         tf.numberStyle = .decimal
         let tris = tf.string(from: NSNumber(value: model.triangleCount)) ?? "\(model.triangleCount)"
-        return "\(n(s.x)) × \(n(s.y)) × \(n(s.z)) mm  ·  \(tris) triangoli"
+        return "\(n(s.x)) × \(n(s.y)) × \(n(s.z)) mm  ·  \(tris) triangles"
     }
 }

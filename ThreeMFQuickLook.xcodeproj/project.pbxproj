@@ -14,6 +14,7 @@
 		59E1AD809C5DC1C5ED96D5B1 /* SceneBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DF85030591AED7132FCAC6 /* SceneBuilder.swift */; };
 		73F0C0FB5A33AE0A1DA47D1E /* ThreeMFLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070C8D0B09C8DE04E8AC03F5 /* ThreeMFLoader.swift */; };
 		7F57995FABA692A9D91C8A8B /* XMLScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C21A97F916FE959AA072DA /* XMLScanner.swift */; };
+		9B660C4878F540E27432CCC3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B69BCDF888D7753878E5D5C2 /* Assets.xcassets */; };
 		A74A65A96DC3C60F3A5AB9D6 /* ThreeMFQuickLookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B68F2ADBEB9C4B03B9E598 /* ThreeMFQuickLookApp.swift */; };
 		B5359CAD34ABCFB98F15EE52 /* ThreeMFLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070C8D0B09C8DE04E8AC03F5 /* ThreeMFLoader.swift */; };
 		B8E0C7074A840094EC792EF0 /* ZipArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52ED7471A36B787A8DFEFCAF /* ZipArchive.swift */; };
@@ -67,6 +68,7 @@
 		8D7A9BBDD34208C9E6DD59C1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		93C31D6296640DACC7879D18 /* ThumbnailProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailProvider.swift; sourceTree = "<group>"; };
 		979B3F1DE4180DC152D31765 /* Thumbnail.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Thumbnail.entitlements; sourceTree = "<group>"; };
+		B69BCDF888D7753878E5D5C2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BF41682C02A6CC587F77B262 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CB0360C8304DB43E144F31C2 /* ThreeMFPreview.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ThreeMFPreview.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D9B37A87C218EFC829527C2B /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
@@ -130,6 +132,7 @@
 			isa = PBXGroup;
 			children = (
 				D9B37A87C218EFC829527C2B /* App.entitlements */,
+				B69BCDF888D7753878E5D5C2 /* Assets.xcassets */,
 				BF41682C02A6CC587F77B262 /* Info.plist */,
 				10B68F2ADBEB9C4B03B9E598 /* ThreeMFQuickLookApp.swift */,
 			);
@@ -144,6 +147,7 @@
 			buildConfigurationList = E5465DABE67AB272779A5774 /* Build configuration list for PBXNativeTarget "ThreeMFQuickLook" */;
 			buildPhases = (
 				4357CD5A759D451511740C3B /* Sources */,
+				F726726340A390F6F5BB16BD /* Resources */,
 				7E8077FA5085EB0FD51EAED0 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -236,6 +240,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F726726340A390F6F5BB16BD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B660C4878F540E27432CCC3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		4357CD5A759D451511740C3B /* Sources */ = {
@@ -339,7 +354,7 @@
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = T3AT7G8AJM;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -355,7 +370,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
@@ -470,7 +485,7 @@
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = T3AT7G8AJM;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -492,7 +507,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

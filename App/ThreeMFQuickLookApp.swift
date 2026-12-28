@@ -7,12 +7,12 @@ struct ThreeMFQuickLookApp: App {
             VStack(alignment: .leading, spacing: 14) {
                 Text("3MF Quick Look")
                     .font(.largeTitle.bold())
-                Text("Le estensioni per il Finder sono installate insieme a questa app.")
+                Text("The Finder extensions are installed together with this app.")
                 VStack(alignment: .leading, spacing: 8) {
-                    Label("Miniature dei file .3mf nelle finestre del Finder", systemImage: "square.grid.2x2")
-                    Label("Anteprima 3D ruotabile con la barra spaziatrice", systemImage: "rotate.3d")
+                    Label("Thumbnails for .3mf files in Finder windows", systemImage: "square.grid.2x2")
+                    Label("Interactive 3D preview with the space bar", systemImage: "rotate.3d")
                 }
-                Text("Se le anteprime non compaiono, controlla che le due estensioni siano attive in Impostazioni di Sistema → Generali → Elementi login ed estensioni → Quick Look. L'app può restare chiusa: deve solo rimanere nella cartella Applicazioni.")
+                Text("If previews do not appear, check that both extensions are enabled in System Settings → General → Login Items & Extensions → Quick Look. The app does not need to stay open: it only has to remain in the Applications folder.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

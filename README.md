@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="128" alt="3MF Quick Look icon">
+
 # 3MF Quick Look
 
 Previews for `.3mf` files in the macOS Finder: real thumbnails instead of the generic icon, and an interactive 3D preview when you press the space bar. Free and open source.
@@ -24,7 +26,6 @@ Requires macOS 13 or later.
 
 - The extensions are bound to the `com.bambulab.3mf` type, which macOS assigns to `.3mf` files when Bambu Studio is installed (the app also declares it on its own if Bambu Studio is missing). If another program registers a different type for `.3mf`, add it to `QLSupportedContentTypes` in `project.yml`.
 - Very large models are not rendered: more than 400 MB of model XML or 6 million triangles for thumbnails, 1.5 GB or 30 million triangles for the preview.
-- The app's own window and labels are in Italian.
 
 ## Build from source
 

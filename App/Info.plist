@@ -30,7 +30,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Modello 3MF</string>
+			<string>3MF Model</string>
 			<key>UTTypeIdentifier</key>
 			<string>com.bambulab.3mf</string>
 			<key>UTTypeTagSpecification</key>

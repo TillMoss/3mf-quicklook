@@ -11,10 +11,10 @@ enum ThreeMFError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notAnArchive: return "Il file non è un archivio 3MF valido."
-        case .noModel: return "Nel file 3MF non è stato trovato alcun modello."
-        case .empty: return "Il modello 3MF non contiene geometria."
-        case .tooLarge: return "Il modello 3MF è troppo grande per l'anteprima."
+        case .notAnArchive: return "The file is not a valid 3MF archive."
+        case .noModel: return "No model was found in the 3MF file."
+        case .empty: return "The 3MF model contains no geometry."
+        case .tooLarge: return "The 3MF model is too large to preview."
         }
     }
 }
