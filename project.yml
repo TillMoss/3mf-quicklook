@@ -1,0 +1,94 @@
+name: ThreeMFQuickLook
+options:
+  bundleIdPrefix: app.threemfql
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "Developer ID Application"
+    DEVELOPMENT_TEAM: T3AT7G8AJM
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  ThreeMFQuickLook:
+    type: application
+    platform: macOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_NAME: 3MF Quick Look
+        PRODUCT_BUNDLE_IDENTIFIER: app.threemfql.viewer
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 3MF Quick Look
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.bambulab.3mf
+            UTTypeDescription: Modello 3MF
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [3mf]
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+    dependencies:
+      - target: ThreeMFThumbnail
+      - target: ThreeMFPreview
+  ThreeMFThumbnail:
+    type: app-extension
+    platform: macOS
+    sources: [Thumbnail, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.threemfql.viewer.thumbnail
+    info:
+      path: Thumbnail/Info.plist
+      properties:
+        CFBundleDisplayName: Miniature 3MF
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionAttributes:
+            QLSupportedContentTypes: [com.bambulab.3mf]
+            QLThumbnailMinimumDimension: 0
+          NSExtensionPointIdentifier: com.apple.quicklook.thumbnail
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ThumbnailProvider
+    entitlements:
+      path: Thumbnail/Thumbnail.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+  ThreeMFPreview:
+    type: app-extension
+    platform: macOS
+    sources: [Preview, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.threemfql.viewer.preview
+    info:
+      path: Preview/Info.plist
+      properties:
+        CFBundleDisplayName: Anteprima 3MF
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionAttributes:
+            QLIsDataBasedPreview: false
+            QLSupportedContentTypes: [com.bambulab.3mf]
+            QLSupportsSearchableItems: false
+          NSExtensionPointIdentifier: com.apple.quicklook.preview
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PreviewViewController
+    entitlements:
+      path: Preview/Preview.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true

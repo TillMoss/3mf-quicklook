@@ -1,0 +1,562 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		17C70425269A2399A6E9938D /* ThreeMFThumbnail.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 09F4AFA6452F4C8E6FE0622C /* ThreeMFThumbnail.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		35EDE738AB952D8E14A92F7F /* XMLScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C21A97F916FE959AA072DA /* XMLScanner.swift */; };
+		3D637770EDB61AA3BEBF3FAD /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACF90F1938B9E907F7809CC /* PreviewViewController.swift */; };
+		57076F751519A90EE6827768 /* SceneBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DF85030591AED7132FCAC6 /* SceneBuilder.swift */; };
+		59E1AD809C5DC1C5ED96D5B1 /* SceneBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DF85030591AED7132FCAC6 /* SceneBuilder.swift */; };
+		73F0C0FB5A33AE0A1DA47D1E /* ThreeMFLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070C8D0B09C8DE04E8AC03F5 /* ThreeMFLoader.swift */; };
+		7F57995FABA692A9D91C8A8B /* XMLScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C21A97F916FE959AA072DA /* XMLScanner.swift */; };
+		A74A65A96DC3C60F3A5AB9D6 /* ThreeMFQuickLookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B68F2ADBEB9C4B03B9E598 /* ThreeMFQuickLookApp.swift */; };
+		B5359CAD34ABCFB98F15EE52 /* ThreeMFLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070C8D0B09C8DE04E8AC03F5 /* ThreeMFLoader.swift */; };
+		B8E0C7074A840094EC792EF0 /* ZipArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52ED7471A36B787A8DFEFCAF /* ZipArchive.swift */; };
+		C0FC2DE20BE4FB0CBBC5E936 /* ThreeMFPreview.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CB0360C8304DB43E144F31C2 /* ThreeMFPreview.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D1D2D0094B5FD36D7C23E7AA /* ZipArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52ED7471A36B787A8DFEFCAF /* ZipArchive.swift */; };
+		EF2540705ED1C717030040FC /* ThumbnailProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C31D6296640DACC7879D18 /* ThumbnailProvider.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1B4CF190FE46F3F599E3CDC2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7CB72BEFB8AAEA79F928D57 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 98FD6695032F354137E07E7C;
+			remoteInfo = ThreeMFPreview;
+		};
+		77B20B6B4218F91E55DCDDD1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B7CB72BEFB8AAEA79F928D57 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCC52C27373447841152B578;
+			remoteInfo = ThreeMFThumbnail;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7E8077FA5085EB0FD51EAED0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				17C70425269A2399A6E9938D /* ThreeMFThumbnail.appex in Embed Foundation Extensions */,
+				C0FC2DE20BE4FB0CBBC5E936 /* ThreeMFPreview.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		015CEF63F4E8C7CA0E10AF0A /* Preview.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Preview.entitlements; sourceTree = "<group>"; };
+		070C8D0B09C8DE04E8AC03F5 /* ThreeMFLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreeMFLoader.swift; sourceTree = "<group>"; };
+		09F4AFA6452F4C8E6FE0622C /* ThreeMFThumbnail.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ThreeMFThumbnail.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		10B68F2ADBEB9C4B03B9E598 /* ThreeMFQuickLookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreeMFQuickLookApp.swift; sourceTree = "<group>"; };
+		30DF85030591AED7132FCAC6 /* SceneBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneBuilder.swift; sourceTree = "<group>"; };
+		3ED2DD46209002D60B1DF081 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		52ED7471A36B787A8DFEFCAF /* ZipArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZipArchive.swift; sourceTree = "<group>"; };
+		62C21A97F916FE959AA072DA /* XMLScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XMLScanner.swift; sourceTree = "<group>"; };
+		71098E7ADF97D26242FC818C /* ThreeMFQuickLook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ThreeMFQuickLook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D7A9BBDD34208C9E6DD59C1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		93C31D6296640DACC7879D18 /* ThumbnailProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailProvider.swift; sourceTree = "<group>"; };
+		979B3F1DE4180DC152D31765 /* Thumbnail.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Thumbnail.entitlements; sourceTree = "<group>"; };
+		BF41682C02A6CC587F77B262 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CB0360C8304DB43E144F31C2 /* ThreeMFPreview.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ThreeMFPreview.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9B37A87C218EFC829527C2B /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		FACF90F1938B9E907F7809CC /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		15A7F0604C07C8F52879FA5C /* Preview */ = {
+			isa = PBXGroup;
+			children = (
+				3ED2DD46209002D60B1DF081 /* Info.plist */,
+				015CEF63F4E8C7CA0E10AF0A /* Preview.entitlements */,
+				FACF90F1938B9E907F7809CC /* PreviewViewController.swift */,
+			);
+			path = Preview;
+			sourceTree = "<group>";
+		};
+		2304025850575AB95A3316CF /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				30DF85030591AED7132FCAC6 /* SceneBuilder.swift */,
+				070C8D0B09C8DE04E8AC03F5 /* ThreeMFLoader.swift */,
+				62C21A97F916FE959AA072DA /* XMLScanner.swift */,
+				52ED7471A36B787A8DFEFCAF /* ZipArchive.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		2F128B08C2525F9ED47BCC82 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CB0360C8304DB43E144F31C2 /* ThreeMFPreview.appex */,
+				71098E7ADF97D26242FC818C /* ThreeMFQuickLook.app */,
+				09F4AFA6452F4C8E6FE0622C /* ThreeMFThumbnail.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4DA840EE9D95FD6226B79834 = {
+			isa = PBXGroup;
+			children = (
+				81DEF0CAE5CE7E06B9A37E89 /* App */,
+				15A7F0604C07C8F52879FA5C /* Preview */,
+				2304025850575AB95A3316CF /* Shared */,
+				803DA14C3B8BCC832663101D /* Thumbnail */,
+				2F128B08C2525F9ED47BCC82 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		803DA14C3B8BCC832663101D /* Thumbnail */ = {
+			isa = PBXGroup;
+			children = (
+				8D7A9BBDD34208C9E6DD59C1 /* Info.plist */,
+				979B3F1DE4180DC152D31765 /* Thumbnail.entitlements */,
+				93C31D6296640DACC7879D18 /* ThumbnailProvider.swift */,
+			);
+			path = Thumbnail;
+			sourceTree = "<group>";
+		};
+		81DEF0CAE5CE7E06B9A37E89 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D9B37A87C218EFC829527C2B /* App.entitlements */,
+				BF41682C02A6CC587F77B262 /* Info.plist */,
+				10B68F2ADBEB9C4B03B9E598 /* ThreeMFQuickLookApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		342371DC68EF0FCFD1D58B5F /* ThreeMFQuickLook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5465DABE67AB272779A5774 /* Build configuration list for PBXNativeTarget "ThreeMFQuickLook" */;
+			buildPhases = (
+				4357CD5A759D451511740C3B /* Sources */,
+				7E8077FA5085EB0FD51EAED0 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1D39D6D4A4D1768259FADEDB /* PBXTargetDependency */,
+				32958D1CF93AFA843AF25B73 /* PBXTargetDependency */,
+			);
+			name = ThreeMFQuickLook;
+			packageProductDependencies = (
+			);
+			productName = ThreeMFQuickLook;
+			productReference = 71098E7ADF97D26242FC818C /* ThreeMFQuickLook.app */;
+			productType = "com.apple.product-type.application";
+		};
+		98FD6695032F354137E07E7C /* ThreeMFPreview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7696519610BECDCCD6FB01F8 /* Build configuration list for PBXNativeTarget "ThreeMFPreview" */;
+			buildPhases = (
+				EDF822930F60616E9F7A3D93 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ThreeMFPreview;
+			packageProductDependencies = (
+			);
+			productName = ThreeMFPreview;
+			productReference = CB0360C8304DB43E144F31C2 /* ThreeMFPreview.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CCC52C27373447841152B578 /* ThreeMFThumbnail */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 36E53B86EAF673EC28F9AA2B /* Build configuration list for PBXNativeTarget "ThreeMFThumbnail" */;
+			buildPhases = (
+				BB0FF737F81FD314D09B01A6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ThreeMFThumbnail;
+			packageProductDependencies = (
+			);
+			productName = ThreeMFThumbnail;
+			productReference = 09F4AFA6452F4C8E6FE0622C /* ThreeMFThumbnail.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B7CB72BEFB8AAEA79F928D57 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					342371DC68EF0FCFD1D58B5F = {
+						DevelopmentTeam = T3AT7G8AJM;
+						ProvisioningStyle = Manual;
+					};
+					98FD6695032F354137E07E7C = {
+						DevelopmentTeam = T3AT7G8AJM;
+						ProvisioningStyle = Manual;
+					};
+					CCC52C27373447841152B578 = {
+						DevelopmentTeam = T3AT7G8AJM;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = FB323586D0FD9DA2FA96001C /* Build configuration list for PBXProject "ThreeMFQuickLook" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4DA840EE9D95FD6226B79834;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2F128B08C2525F9ED47BCC82 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				98FD6695032F354137E07E7C /* ThreeMFPreview */,
+				342371DC68EF0FCFD1D58B5F /* ThreeMFQuickLook */,
+				CCC52C27373447841152B578 /* ThreeMFThumbnail */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4357CD5A759D451511740C3B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A74A65A96DC3C60F3A5AB9D6 /* ThreeMFQuickLookApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB0FF737F81FD314D09B01A6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57076F751519A90EE6827768 /* SceneBuilder.swift in Sources */,
+				73F0C0FB5A33AE0A1DA47D1E /* ThreeMFLoader.swift in Sources */,
+				EF2540705ED1C717030040FC /* ThumbnailProvider.swift in Sources */,
+				35EDE738AB952D8E14A92F7F /* XMLScanner.swift in Sources */,
+				D1D2D0094B5FD36D7C23E7AA /* ZipArchive.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDF822930F60616E9F7A3D93 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3D637770EDB61AA3BEBF3FAD /* PreviewViewController.swift in Sources */,
+				59E1AD809C5DC1C5ED96D5B1 /* SceneBuilder.swift in Sources */,
+				B5359CAD34ABCFB98F15EE52 /* ThreeMFLoader.swift in Sources */,
+				7F57995FABA692A9D91C8A8B /* XMLScanner.swift in Sources */,
+				B8E0C7074A840094EC792EF0 /* ZipArchive.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1D39D6D4A4D1768259FADEDB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCC52C27373447841152B578 /* ThreeMFThumbnail */;
+			targetProxy = 77B20B6B4218F91E55DCDDD1 /* PBXContainerItemProxy */;
+		};
+		32958D1CF93AFA843AF25B73 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 98FD6695032F354137E07E7C /* ThreeMFPreview */;
+			targetProxy = 1B4CF190FE46F3F599E3CDC2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		11C465F9787A226CB9CB81CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Thumbnail/Thumbnail.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Thumbnail/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.threemfql.viewer.thumbnail;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		2AC5FAA55117A5C84BB94C96 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = T3AT7G8AJM;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		57393DFC6CE984B682D68FF6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Preview/Preview.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Preview/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.threemfql.viewer.preview;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		592334D57BDD527CD2AABE31 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Thumbnail/Thumbnail.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Thumbnail/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.threemfql.viewer.thumbnail;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9BFBA34722318068654AEE70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.threemfql.viewer;
+				PRODUCT_NAME = "3MF Quick Look";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		A2A69D3804F89FF504B156B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.threemfql.viewer;
+				PRODUCT_NAME = "3MF Quick Look";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		D85A9D1397D41D1D4B9EE6CA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = T3AT7G8AJM;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D962E713266A0AC454169524 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Preview/Preview.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Preview/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.threemfql.viewer.preview;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		36E53B86EAF673EC28F9AA2B /* Build configuration list for PBXNativeTarget "ThreeMFThumbnail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11C465F9787A226CB9CB81CD /* Debug */,
+				592334D57BDD527CD2AABE31 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7696519610BECDCCD6FB01F8 /* Build configuration list for PBXNativeTarget "ThreeMFPreview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57393DFC6CE984B682D68FF6 /* Debug */,
+				D962E713266A0AC454169524 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E5465DABE67AB272779A5774 /* Build configuration list for PBXNativeTarget "ThreeMFQuickLook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9BFBA34722318068654AEE70 /* Debug */,
+				A2A69D3804F89FF504B156B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FB323586D0FD9DA2FA96001C /* Build configuration list for PBXProject "ThreeMFQuickLook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D85A9D1397D41D1D4B9EE6CA /* Debug */,
+				2AC5FAA55117A5C84BB94C96 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B7CB72BEFB8AAEA79F928D57 /* Project object */;
+}
