@@ -151,7 +151,8 @@ struct XMLScanner {
         while i < end {
             let d = Int(base[i]) - 0x30
             if d < 0 || d > 9 { break }
-            v = v &* 10 &+ d
+            if v > 1_000_000_000_000 { break } // valore assurdo: niente overflow
+            v = v * 10 + d
             i += 1
         }
         return neg ? -v : v

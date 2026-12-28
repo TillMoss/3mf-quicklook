@@ -73,36 +73,58 @@ enum ThreeMFLoader {
     // MARK: - API pubblica
 
     /// Carica e appiattisce il modello. `maxModelBytes` limita la dimensione (non compressa) dell'XML.
-    static func load(url: URL, maxModelBytes: Int = 1_500_000_000) throws -> FlatModel {
+    static func load(url: URL, maxModelBytes: Int = 1_500_000_000,
+                     maxTriangles: Int = 30_000_000) throws -> FlatModel {
         guard let zip = ZipArchive(url: url) else { throw ThreeMFError.notAnArchive }
         guard let rootPath = rootModelPath(zip) else { throw ThreeMFError.noModel }
 
-        let modelBytes = zip.entries.values
-            .filter { $0.name.lowercased().hasSuffix(".model") }
-            .reduce(0) { $0 + $1.uncompressedSize }
-        guard modelBytes <= maxModelBytes else { throw ThreeMFError.tooLarge }
-
+        // Il limite di memoria si applica a ciò che viene davvero estratto: ogni file modello
+        // è contato una volta sola (per nome reale nell'archivio) e scalato dal budget.
+        var budget = maxModelBytes
+        var parsedByEntry: [String: ModelFile] = [:]
         var files: [String: ModelFile] = [:]
-        guard let root = parseModel(zip: zip, path: rootPath) else { throw ThreeMFError.noModel }
+
+        func charge(_ entry: ZipArchive.Entry) throws {
+            guard entry.uncompressedSize >= 0, entry.uncompressedSize <= budget else { throw ThreeMFError.tooLarge }
+            budget -= entry.uncompressedSize
+        }
+
+        guard let rootEntry = zip.entry(rootPath) else { throw ThreeMFError.noModel }
+        try charge(rootEntry)
+        guard let root = parseModel(zip: zip, path: rootEntry.name) else { throw ThreeMFError.noModel }
         files[rootPath] = root
+        parsedByEntry[rootEntry.name] = root
 
         // File modello referenziati (estensione "production", usata da Bambu Studio / OrcaSlicer).
         var pending = referencedPaths(in: root).subtracting(files.keys)
         var rounds = 0
         while !pending.isEmpty, rounds < 4 {
-            let paths = Array(pending)
-            var parsed = [ModelFile?](repeating: nil, count: paths.count)
+            var toParse: [String] = []
+            var aliases: [(path: String, entry: String)] = []
+            for p in pending.sorted() {
+                guard let e = zip.entry(p), e.name.lowercased().hasSuffix(".model") else {
+                    files[p] = ModelFile()
+                    continue
+                }
+                aliases.append((p, e.name))
+                if parsedByEntry[e.name] == nil, !toParse.contains(e.name) {
+                    try charge(e)
+                    toParse.append(e.name)
+                }
+            }
+            var parsed = [ModelFile?](repeating: nil, count: toParse.count)
             let lock = NSLock()
-            DispatchQueue.concurrentPerform(iterations: paths.count) { i in
-                let m = parseModel(zip: zip, path: paths[i])
+            DispatchQueue.concurrentPerform(iterations: toParse.count) { i in
+                let m = parseModel(zip: zip, path: toParse[i])
                 lock.lock(); parsed[i] = m; lock.unlock()
             }
             var next = Set<String>()
-            for (i, p) in paths.enumerated() {
+            for (i, name) in toParse.enumerated() {
                 let m = parsed[i] ?? ModelFile()
-                files[p] = m
+                parsedByEntry[name] = m
                 next.formUnion(referencedPaths(in: m))
             }
+            for a in aliases { files[a.path] = parsedByEntry[a.entry] ?? ModelFile() }
             pending = next.subtracting(files.keys)
             rounds += 1
         }
@@ -111,9 +133,22 @@ enum ThreeMFLoader {
         let flat = FlatModel()
         let unit = root.unitScale
 
+        // Limiti complessivi sull'espansione di componenti e istanze: un file che ripete
+        // lo stesso oggetto a cascata non può gonfiare la geometria senza controllo.
+        let maxVertices = maxTriangles * 2
+        let maxInstances = 200_000
+        var instances = 0
+        var overBudget = false
+        var active = Set<ObjectIdentifier>()
+
         func emit(_ obj: RawObject, _ t: simd_float4x4, _ baseColor: UInt32) {
             let vcount = obj.vertices.count / 3
-            guard vcount > 0, obj.indices.count >= 3 else { return }
+            guard vcount > 0, obj.indices.count >= 3, !overBudget else { return }
+            guard flat.triangleCount + obj.indices.count / 3 <= maxTriangles,
+                  flat.positions.count / 3 + vcount <= maxVertices else {
+                overBudget = true
+                return
+            }
             let base = UInt32(flat.positions.count / 3)
             flat.positions.reserveCapacity(flat.positions.count + obj.vertices.count)
             var mn = flat.boundsMin, mx = flat.boundsMax
@@ -161,10 +196,17 @@ enum ThreeMFLoader {
 
         func instantiate(_ file: ModelFile, _ id: Int, _ t: simd_float4x4, _ inherited: UInt32,
                          _ bambuObject: Int?, _ depth: Int) {
-            guard depth < 16, let obj = file.objects[id] else { return }
+            guard depth < 16, !overBudget, let obj = file.objects[id] else { return }
+            let key = ObjectIdentifier(obj)
+            guard !active.contains(key) else { return } // riferimento circolare
+            instances += 1
+            guard instances <= maxInstances else { overBudget = true; return }
+            active.insert(key)
+            defer { active.remove(key) }
             let color = obj.color != 0 ? obj.color : inherited
             emit(obj, t, color)
             for comp in obj.components {
+                if overBudget { return }
                 var target = file
                 if let p = comp.path {
                     guard let f = files[p] else { continue }
@@ -198,6 +240,7 @@ enum ThreeMFLoader {
             }
         }
 
+        guard !overBudget else { throw ThreeMFError.tooLarge }
         guard flat.triangleCount > 0 else { throw ThreeMFError.empty }
         return flat
     }

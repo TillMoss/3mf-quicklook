@@ -24,17 +24,17 @@ final class ZipArchive {
     // MARK: - Lettura valori little-endian
 
     private func u16(_ o: Int) -> Int {
-        guard o >= 0, o + 2 <= data.count else { return 0 }
+        guard o >= 0, o <= data.count - 2 else { return 0 }
         return data.withUnsafeBytes { Int($0.loadUnaligned(fromByteOffset: o, as: UInt16.self).littleEndian) }
     }
 
     private func u32(_ o: Int) -> Int {
-        guard o >= 0, o + 4 <= data.count else { return 0 }
+        guard o >= 0, o <= data.count - 4 else { return 0 }
         return data.withUnsafeBytes { Int($0.loadUnaligned(fromByteOffset: o, as: UInt32.self).littleEndian) }
     }
 
     private func u64(_ o: Int) -> Int {
-        guard o >= 0, o + 8 <= data.count else { return 0 }
+        guard o >= 0, o <= data.count - 8 else { return 0 }
         let v = data.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: o, as: UInt64.self).littleEndian }
         return v > UInt64(Int.max) ? Int.max : Int(v)
     }
@@ -56,14 +56,15 @@ final class ZipArchive {
             let locator = eocd - 20
             guard locator >= 0, u32(locator) == 0x0706_4b50 else { return false }
             let z64 = u64(locator + 8)
-            guard u32(z64) == 0x0606_4b50 else { return false }
+            guard z64 <= count - 56, u32(z64) == 0x0606_4b50 else { return false }
             total = u64(z64 + 32)
             cdOffset = u64(z64 + 48)
         }
 
+        guard cdOffset >= 0, cdOffset <= count - 46 else { return false }
         var p = cdOffset
         var n = 0
-        while n < total, p + 46 <= count, u32(p) == 0x0201_4b50 {
+        while n < total, p <= count - 46, u32(p) == 0x0201_4b50 {
             let method = UInt16(u16(p + 10))
             var compSize = u32(p + 20)
             var uncompSize = u32(p + 24)
@@ -86,6 +87,13 @@ final class ZipArchive {
                     if localOffset == 0xFFFF_FFFF { localOffset = u64(q) }
                 }
                 e += 4 + size
+            }
+
+            // Valori impossibili (più grandi dell'archivio stesso): voce scartata.
+            guard localOffset >= 0, localOffset <= count - 30, compSize >= 0, compSize <= count else {
+                p = nameStart + nameLen + extraLen + commentLen
+                n += 1
+                continue
             }
 
             let nameData = data.subdata(in: nameStart..<(nameStart + nameLen))
@@ -118,10 +126,10 @@ final class ZipArchive {
     func extractPadded(_ path: String, maxSize: Int = 2_000_000_000) -> Data? {
         guard let e = entry(path) else { return nil }
         let off = e.localHeaderOffset
-        guard off + 30 <= data.count, u32(off) == 0x0403_4b50 else { return nil }
+        guard off >= 0, off <= data.count - 30, u32(off) == 0x0403_4b50 else { return nil }
         let start = off + 30 + u16(off + 26) + u16(off + 28)
-        guard e.compressedSize >= 0, start + e.compressedSize <= data.count else { return nil }
-        guard e.uncompressedSize >= 0, e.uncompressedSize <= maxSize else { return nil }
+        guard start <= data.count, e.compressedSize >= 0, e.compressedSize <= data.count - start else { return nil }
+        guard maxSize >= 0, e.uncompressedSize >= 0, e.uncompressedSize <= maxSize else { return nil }
 
         guard let dst = malloc(e.uncompressedSize + 1)?.assumingMemoryBound(to: UInt8.self) else { return nil }
         var written = 0

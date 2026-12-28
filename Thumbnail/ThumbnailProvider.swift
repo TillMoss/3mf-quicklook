@@ -27,7 +27,7 @@ final class ThumbnailProvider: QLThumbnailProvider {
 
         // 2. Nessuna immagine: disegna il modello dalla geometria.
         do {
-            let model = try ThreeMFLoader.load(url: url, maxModelBytes: 400_000_000)
+            let model = try ThreeMFLoader.load(url: url, maxModelBytes: 400_000_000, maxTriangles: 6_000_000)
             let side = min(maxSize.width, maxSize.height)
             let size = CGSize(width: side, height: side)
             let pixels = CGSize(width: side * request.scale, height: side * request.scale)
